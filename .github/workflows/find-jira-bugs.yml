@@ -1,0 +1,28 @@
+name: Find Open Bugs in JIRA CXREC
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs every weekday at 08:00 UTC
+    - cron: "0 8 * * 1-5"
+
+jobs:
+  find-open-bugs:
+    name: Query JIRA for open bugs in project CXREC
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find all open bugs in CXREC
+        env:
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_USER: ${{ secrets.JIRA_USER }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        run: python scripts/find_jira_bugs.py
